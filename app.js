@@ -6,14 +6,14 @@ const portfolioData = {
         nav: { home: "Home", about: "About", projects: "Projects", method: "Methodology", contact: "Contact" },
         hero: {
             title: 'Hello, I\'m <br><span class="highlight-name">Rafael Casella</span>',
-            subtitle: "| DATA SCIENTIST | AUTOMATION SPECIALIST | PROFESSIONAL TRADER |",
+            subtitle: "| FINANCIAL DATA SCIENTIST | AUTOMATION | QUANTITATIVE FINANCE |",
             tagline: "CONVERT COMPLEX FINANCIAL DATA INTO STRATEGIC INSIGHTS",
             btn: 'ABOUT ME <i class="fas fa-chevron-down"></i>'
         },
         profile: {
             title: "PROFILE",
             desc: "I turn messy data into clear business decisions. Specialized in Python automation, SQL querying, and visual storytelling with dashboards that actually get used.",
-            meta: { name: "NAME:", location: "LOCATION:", locationVal: "São Paulo, Brazil (Open to Remote)", education: "EDUCATION:", educationVal: "B.S. in Computer Engineering", special: "SPECIALIZATION:", specialVal: "Postgraduate in Data Science, Machine Learning & AI (In Progress)" },
+            meta: { name: "NAME:", location: "LOCATION:", locationVal: "São Paulo State, Brazil (UTC-3, Open to Remote)", education: "EDUCATION:", educationVal: "B.S. in Computer Engineering", special: "SPECIALIZATION:", specialVal: "Postgraduate in Data Science, Machine Learning & AI (In Progress)" },
             interestsTitle: "INTERESTS",
             interests: ["Analyzing financial markets & investment portfolios", "Intersection of AI and economics", "Macroeconomic trends & global financial markets"],
             btn: "LET'S TALK",
@@ -22,9 +22,18 @@ const portfolioData = {
         },
         projectsTitle: "Featured Projects",
         projects: [
-            { title: "Financial Dashboard Automation", prob: "Manual Excel reports taking 3h daily.", imp: "15h/week saved, real-time data instead of daily for the CFO.", link: "https://kpi4cfo.streamlit.app/?embed=true" },
-            { title: "Customer Churn Predictor", prob: "High monthly churn with no early warning system.", imp: "Logistic regression model with 82.65% accuracy.", link: "https://github.com/rafacasella/Data_Analysis_Portfolio/tree/main/Churn_Analysis" },
-            { title: "Web Scraping Monitor", prob: "Difficult manual tracking of global economic statements.", imp: "Stealth real-time pipeline to automatically monitor geopolitical mentions.", link: "https://github.com/rafacasella/Data_Science_Portfolio/tree/main/Web_Scapping_TruthSocial" }
+            // Projeto 1
+            { title: "From Spreadsheet to Automated Budget Dashboard", prob: "Annual budget managed in spreadsheets, with no quick way to test how construction delays or sales variations affect results and cash.", imp: "Automated pipeline (ETL → SQLite → Streamlit) with budget vs. actual tracking, cash projection, and instant what-if scenarios. Demo with synthetic data.", stack: "Python · Streamlit · Pandas · Plotly · SQLite", link: "" }, // TODO: https://fpaorcamento.streamlit.app/
+            // Projeto 2
+            { title: "Launch Sales Curve & Feasibility Simulator", prob: "Evaluating a land-development launch means testing sales pace, payment mix, and pricing against cash flow and returns over a contract life of up to 160 months.", imp: "Python simulator that projects the sales curve from historical launches, builds a 167-month cash flow, and computes NPV, IRR, and payback with a price x discount-rate sensitivity grid. Demo with synthetic data.", stack: "Python · Streamlit · Pandas · NumPy · Plotly", link: "" }, // TODO: https://curvadevendas.streamlit.app/
+            // Projeto 3
+            { title: "Revenue Schedule & New-Launch Planning", prob: "Receipts from signed developments taper off over time, and leadership needs to see where the cash gaps will be and when new launches are needed to fill them.", imp: "Python app that projects monthly receipts from 2026 to 2050, consolidates signed developments and simulated launches, and flags periods without receipts and years below a target. Demo with synthetic data.", stack: "Python · Streamlit · Pandas · Plotly · SQLite", link: "" }, // TODO: https://cronogramareceitas.streamlit.app/
+            // Projeto 4
+            { title: "Does an LSTM Beat a Naive Baseline? Brazilian Oil Stocks", prob: "Deep-learning price forecasts often look accurate only because they trail the real series by one day. Without a baseline and a clean validation, the error numbers mean little.", imp: "Re-evaluated an LSTM on four oil-sector stocks with chronological splits, returns as the target, 5 seeds, and rolling-origin tests. The corrected LSTM matches but does not beat the naive baseline (1.62% MAPE); the original price-level approach was about 5x worse.", stack: "Python · TensorFlow/Keras · scikit-learn · Pandas · SciPy", link: "" }, // TODO: colocar o link do repositório quando publicar
+            // Projeto 5
+            { title: "Customer Churn: What a Logistic Regression Misses", prob: "A linear model describes churn drivers as smooth effects, but the real pattern can be a step. Without a held-out test and a baseline, an accuracy number can mislead.", imp: "Re-evaluated a churn analysis with a held-out test, cross-validation and baselines: logistic regression reaches 82.7% accuracy, while tree models reach about 100% on this synthetic dataset and expose step effects such as churn jumping at 5 support calls. Includes SQL queries and tests.", stack: "Python · scikit-learn · statsmodels · SQL (PostgreSQL) · Pandas", link: "" }, // TODO: colocar o link do repositório quando publicar
+            // Projeto 6
+            { title: "Credit Score Regression: What a 79.5% R² Hides", prob: "A regression can report a respectable R² while the data is almost entirely repeated rows and the target is a lookup on a single column.", imp: "Audited a credit-score model: 96% of the rows were repeats (386 distinct profiles) and one column determined the score exactly. Re-evaluated by profile against baselines (linear R² about 0.75 to 0.77; flexible models near 1.00) and fixed the pipeline issues. Includes tests.", stack: "Python · scikit-learn · Pandas · NumPy", link: "" } // TODO: colocar o link do repositório quando publicar
         ],
         liveDemos: {
             tag: "LIVE INTERACTIVE DEMOS",
@@ -54,14 +63,14 @@ const portfolioData = {
         nav: { home: "Início", about: "Sobre", projects: "Projetos", method: "Metodologia", contact: "Contato" },
         hero: {
             title: 'Olá, eu sou <br><span class="highlight-name">Rafael Casella</span>',
-            subtitle: "| CIENTISTA DE DADOS | ESPECIALISTA EM AUTOMAÇÃO | TRADER PROFISSIONAL |",
+            subtitle: "| CIENTISTA DE DADOS FINANCEIROS | AUTOMAÇÃO | FINANÇAS QUANTITATIVAS |",
             tagline: "CONVERTO DADOS FINANCEIROS COMPLEXOS EM INSIGHTS ESTRATÉGICOS",
             btn: 'SOBRE MIM <i class="fas fa-chevron-down"></i>'
         },
         profile: {
             title: "PERFIL",
             desc: "Converto dados brutos em inteligência competitiva e planos de ação claros. Especialista em automação com Python, consultas SQL e storytelling visual com dashboards que realmente geram valor.",
-            meta: { name: "NOME:", location: "LOCALIZAÇÃO:", locationVal: "São Paulo, Brazil (Disponível para Remoto)", education: "FORMAÇÃO:", educationVal: "Bacharel em Engenharia de Computação", special: "ESPECIALIZAÇÃO:", specialVal: "Pós-Graduação em Data Science, Machine Learning & IA (Em Andamento)" },
+            meta: { name: "NOME:", location: "LOCALIZAÇÃO:", locationVal: "Estado de São Paulo, Brasil (UTC-3, Disponível para Remoto)", education: "FORMAÇÃO:", educationVal: "Bacharel em Engenharia de Computação", special: "ESPECIALIZAÇÃO:", specialVal: "Pós-Graduação em Data Science, Machine Learning & IA (Em Andamento)" },
             interestsTitle: "INTERESSES",
             interests: ["Análise de mercados financeiros e carteiras de investimento", "Interseção entre I.A. e dados econômicos", "Tendências macroeconômicas e mercados financeiros globais"],
             btn: "VAMOS CONVERSAR",
@@ -70,9 +79,18 @@ const portfolioData = {
         },
         projectsTitle: "Projetos em Destaque",
         projects: [
-            { title: "Automação de Dashboard Financeiro", prob: "Relatórios manuais em Excel que consumiam 3h diárias.", imp: "15h/semana economizadas e com os dados em tempo real para o CFO.", link: "https://kpi4cfo.streamlit.app/?embed=true" },
-            { title: "Preditor de Churn de Clientes", prob: "Churn mensal alto e sem sistema de alerta precoce.", imp: "Modelo de regressão logística com acurácia de 82,65% atuando no problema.", link: "https://github.com/rafacasella/Data_Analysis_Portfolio/tree/main/Churn_Analysis" },
-            { title: "Monitor de Noticias (Web Scraping)", prob: "Dificuldade no rastreamento manual de pronunciamentos econômicos globais.", imp: "Pipeline em tempo real para monitorar menções geopolíticas automaticamente.", link: "https://github.com/rafacasella/Data_Science_Portfolio/tree/main/Web_Scapping_TruthSocial" }
+            // Projeto 1
+            { title: "De Planilha a Dashboard Orçamentário Automatizado", prob: "Orçamento anual gerido em planilhas, sem forma rápida de testar o efeito de atrasos de obra ou variação de vendas no resultado e no caixa.", imp: "Pipeline automatizado (ETL → SQLite → Streamlit) com acompanhamento orçado x realizado, projeção de caixa e simulação instantânea de cenários. Demonstração com dados sintéticos.", stack: "Python · Streamlit · Pandas · Plotly · SQLite", link: "" }, // TODO: https://fpaorcamento.streamlit.app/
+            // Projeto 2
+            { title: "Simulador de Curva de Vendas e Viabilidade de Lançamento", prob: "Avaliar o lançamento de um loteamento exige testar ritmo de vendas, perfil de pagamento e preço contra o caixa e o retorno ao longo de contratos de até 160 meses.", imp: "Simulador em Python que projeta a curva de vendas a partir de lançamentos históricos, monta o fluxo de caixa de 167 meses e calcula VPL, TIR e payback, com grade de sensibilidade preço x taxa de desconto. Demonstração com dados sintéticos.", stack: "Python · Streamlit · Pandas · NumPy · Plotly", link: "" }, // TODO: https://curvadevendas.streamlit.app/
+            // Projeto 3
+            { title: "Cronograma de Recebimentos e Planejamento de Lançamentos", prob: "Os recebimentos dos empreendimentos assinados diminuem com o tempo, e a diretoria precisa ver onde estarão as lacunas de caixa e quando novos lançamentos são necessários.", imp: "Aplicativo em Python que projeta os recebimentos mensais de 2026 a 2050, consolida empreendimentos assinados e lançamentos simulados e destaca períodos sem recebimentos e anos abaixo da meta. Demonstração com dados sintéticos.", stack: "Python · Streamlit · Pandas · Plotly · SQLite", link: "" }, // TODO: https://cronogramareceitas.streamlit.app/
+            // Projeto 4
+            { title: "Um LSTM Supera um Modelo Ingênuo? Ações de Petróleo da B3", prob: "Previsões de preço com deep learning costumam parecer precisas só porque seguem a série real com um dia de atraso. Sem linha de base e sem validação limpa, os números de erro dizem pouco.", imp: "Reavaliei um LSTM em quatro ações do setor de petróleo com divisão cronológica, retornos como alvo, 5 sementes e testes em janelas deslizantes. O LSTM corrigido empata com o modelo ingênuo (MAPE de 1,62%) e não o supera; a abordagem original, sobre o nível do preço, errava cerca de 5 vezes mais.", stack: "Python · TensorFlow/Keras · scikit-learn · Pandas · SciPy", link: "" }, // TODO: colocar o link do repositório quando publicar
+            // Projeto 5
+            { title: "Churn de Clientes: o que a Regressão Logística Não Enxerga", prob: "Um modelo linear descreve os fatores de churn como efeitos suaves, mas o padrão real pode ser um degrau. Sem teste separado e sem linha de base, um número de acurácia pode enganar.", imp: "Reavaliei uma análise de churn com teste separado, validação cruzada e linhas de base: a regressão logística chega a 82,7% de acurácia, enquanto modelos de árvores chegam a cerca de 100% nesta base sintética e revelam efeitos em degrau, como o churn saltando a partir de 5 chamadas ao suporte. Inclui consultas SQL e testes.", stack: "Python · scikit-learn · statsmodels · SQL (PostgreSQL) · Pandas", link: "" }, // TODO: colocar o link do repositório quando publicar
+            // Projeto 6
+            { title: "Regressão de Score de Crédito: o que um R² de 79,5% Esconde", prob: "Uma regressão pode apresentar um R² respeitável enquanto a base é quase toda de linhas repetidas e o alvo é uma consulta a uma única coluna.", imp: "Auditei um modelo de score de crédito: 96% das linhas eram repetições (386 perfis distintos) e uma coluna determinava o score exatamente. Reavaliei por perfil contra linhas de base (R² linear de cerca de 0,75 a 0,77; modelos flexíveis perto de 1,00) e corrigi os problemas do pipeline. Inclui testes.", stack: "Python · scikit-learn · Pandas · NumPy", link: "" } // TODO: colocar o link do repositório quando publicar
         ],
         liveDemos: {
             tag: "DEMONSTRAÇÕES INTERATIVAS",
@@ -143,7 +161,7 @@ function renderApp() {
                     <div class="social-icons-hero">
                         <a href="mailto:rafacasella@gmail.com"><i class="fas fa-envelope"></i></a>
                         <a href="https://github.com/rafacasella" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/rafael-casella-490457368/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
             </section>
@@ -187,13 +205,14 @@ function renderApp() {
             <section id="portfolio" class="portfolio-section light-bg" style="border-top: 1px solid #eee;">
                 <h2>${d.projectsTitle}</h2>
                 <div class="projects-grid">
-                    ${d.projects.map(p => `
+                    ${d.projects.filter(p => p.title).map(p => `
                         <div class="project-card">
                             <div class="project-box">
                                 <h3>${p.title}</h3>
                                 <p><strong>${currentLang === 'en' ? 'Problem:' : 'Problema:'}</strong> ${p.prob}</p>
                                 <p><strong>${currentLang === 'en' ? 'Impact:' : 'Impacto:'}</strong> ${p.imp}</p>
-                                <a href="${p.link}" target="_blank" class="project-link">${currentLang === 'en' ? 'View Project' : 'Ver Projeto'} <i class="fas fa-external-link-alt"></i></a>
+                                ${p.stack ? `<p><strong>${currentLang === 'en' ? 'Stack:' : 'Tecnologias:'}</strong> ${p.stack}</p>` : ''}
+                                ${p.link ? `<a href="${p.link}" target="_blank" class="project-link">${currentLang === 'en' ? 'View Project' : 'Ver Projeto'} <i class="fas fa-external-link-alt"></i></a>` : ''}
                             </div>
                         </div>
                     `).join('')}
@@ -277,7 +296,7 @@ function renderApp() {
                 <div class="social-icons-hero" style="margin-top: 40px; margin-bottom: 50px;">
                     <a href="https://wa.me/5517997635500" target="_blank"><i class="fab fa-whatsapp"></i></a>
                     <a href="https://github.com/rafacasella" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com/in/rafael-casella-490457368/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                 </div>
                 
                 <footer class="simple-footer">
