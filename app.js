@@ -20,10 +20,10 @@ const portfolioData = {
             stackTitle: "TECH STACK",
             stackDesc: "Tools and methods I use in my daily work. Highlighted items are my core stack.",
             skillGroups: [
-                { title: "Languages & Databases", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy" }, { t: "JavaScript" }] },
-                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Time series (LSTM)" }, { t: "Model validation" }] },
-                { title: "Finance & Planning", chips: [{ t: "FP&A", core: true }, { t: "Budget & forecast" }, { t: "NPV / IRR" }, { t: "Cash-flow modeling" }, { t: "KPIs" }] },
-                { title: "Visualization & Automation", chips: [{ t: "Power BI", core: true }, { t: "Streamlit" }, { t: "Plotly" }, { t: "ETL pipelines" }, { t: "REST APIs" }, { t: "Playwright" }] }
+                { title: "Languages & Databases", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy", core: true  }, { t: "JavaScript" }] },
+                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Time series (LSTM)" }, { t: "Model validation", core: true  }] },
+                { title: "Finance & Planning", chips: [{ t: "FP&A", core: true }, { t: "Budget & forecast", core: true  }, { t: "NPV / IRR" }, { t: "Cash-flow modeling" }, { t: "KPIs", core: true  }] },
+                { title: "Visualization & Automation", chips: [{ t: "Power BI", core: true }, { t: "Streamlit", core: true  }, { t: "Plotly", core: true  }, { t: "ETL pipelines" }, { t: "REST APIs" }, { t: "Playwright" }] }
             ]
         },
         projectsTitle: "Featured Projects",
@@ -75,7 +75,7 @@ const portfolioData = {
         },
         profile: {
             title: "PERFIL",
-            desc: "Converto dados brutos em inteligência competitiva e planos de ação claros. Especialista em automação com Python, consultas SQL e storytelling visual com dashboards que realmente geram valor.",
+            desc: "Traduzo dados complexos em diagnósticos de mercado e planos de ação claros. Especialista em automação com Python, consultas SQL e storytelling visual com dashboards que realmente geram valor.",
             meta: { name: "NOME:", location: "LOCALIZAÇÃO:", locationVal: "Estado de São Paulo, Brasil (UTC-3, Disponível para Remoto)", education: "FORMAÇÃO:", educationVal: "Bacharel em Engenharia de Computação", special: "ESPECIALIZAÇÃO:", specialVal: "Pós-Graduação em Data Science, Machine Learning & IA (Em Andamento)" },
             interestsTitle: "INTERESSES",
             interests: ["Análise de mercados financeiros e carteiras de investimento", "Interseção entre I.A. e dados econômicos", "Tendências macroeconômicas e mercados financeiros globais"],
@@ -83,10 +83,10 @@ const portfolioData = {
             stackTitle: "TECNOLOGIAS",
             stackDesc: "Ferramentas e métodos que uso no dia a dia. Os destacados são a minha base principal.",
             skillGroups: [
-                { title: "Linguagens e Bancos de Dados", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy" }, { t: "JavaScript" }] },
-                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Séries temporais (LSTM)" }, { t: "Validação de modelos" }] },
-                { title: "Finanças e Planejamento", chips: [{ t: "FP&A", core: true }, { t: "Orçamento e forecast" }, { t: "VPL / TIR" }, { t: "Modelagem de fluxo de caixa" }, { t: "KPIs" }] },
-                { title: "Visualização e Automação", chips: [{ t: "Power BI", core: true }, { t: "Streamlit" }, { t: "Plotly" }, { t: "Pipelines ETL" }, { t: "APIs REST" }, { t: "Playwright" }] }
+                { title: "Linguagens e Bancos de Dados", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy", core: true  }, { t: "JavaScript" }] },
+                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Séries temporais (LSTM)" }, { t: "Validação de modelos", core: true  }] },
+                { title: "Finanças e Planejamento", chips: [{ t: "FP&A", core: true }, { t: "Orçamento e forecast", core: true  }, { t: "VPL / TIR" }, { t: "Modelagem de fluxo de caixa" }, { t: "KPIs", core: true  }] },
+                { title: "Visualização e Automação", chips: [{ t: "Power BI", core: true }, { t: "Streamlit", core: true  }, { t: "Plotly", core: true  }, { t: "Pipelines ETL" }, { t: "APIs REST" }, { t: "Playwright" }] }
             ]
         },
         projectsTitle: "Projetos em Destaque",
@@ -98,11 +98,11 @@ const portfolioData = {
             // Projeto 3
             { title: "Cronograma de Recebimentos e Planejamento de Lançamentos", prob: "Os recebimentos dos empreendimentos assinados diminuem com o tempo, e a diretoria precisa ver onde estarão as lacunas de caixa e quando novos lançamentos são necessários.", imp: "Aplicativo em Python que projeta os recebimentos mensais de 2026 a 2050, consolida empreendimentos assinados e lançamentos simulados e destaca períodos sem recebimentos e anos abaixo da meta. Demonstração com dados sintéticos.", stack: "Python · Streamlit · Pandas · Plotly · SQLite", link: "https://cronogramareceitas.streamlit.app/" },
             // Projeto 4
-            { title: "Um LSTM Supera um Modelo Ingênuo? Ações de Petróleo da B3", prob: "Previsões de preço com deep learning costumam parecer precisas só porque seguem a série real com um dia de atraso. Sem linha de base e sem validação limpa, os números de erro dizem pouco.", imp: "Reavaliei um LSTM em quatro ações do setor de petróleo com divisão cronológica, retornos como alvo, 5 sementes e testes em janelas deslizantes. O LSTM corrigido empata com o modelo ingênuo (MAPE de 1,62%) e não o supera; a abordagem original, sobre o nível do preço, errava cerca de 5 vezes mais.", stack: "Python · TensorFlow/Keras · scikit-learn · Pandas · SciPy", link: "https://github.com/rafacasella/FPA/tree/main/Stock%20Price%20Prediction%20LSTM" },
+            { title: "Um LSTM Supera um Modelo Simples? Ações de Petróleo da B3", prob: "Previsões de preço com deep learning costumam parecer precisas só porque seguem a série real com um dia de atraso. Sem linha de base e sem validação limpa, os números de erro dizem pouco.", imp: "Reavaliei um LSTM em quatro ações do setor de petróleo com divisão cronológica, retornos como alvo, 5 "seeds" e testes em janelas deslizantes. O LSTM corrigido empata com o modelo simples (MAPE de 1,62%) e não o supera; a abordagem original, sobre o nível do preço, errava cerca de 5 vezes mais.", stack: "Python · TensorFlow/Keras · scikit-learn · Pandas · SciPy", link: "https://github.com/rafacasella/FPA/tree/main/Stock%20Price%20Prediction%20LSTM" },
             // Projeto 5
-            { title: "Churn de Clientes: o que a Regressão Logística Não Enxerga", prob: "Um modelo linear descreve os fatores de churn como efeitos suaves, mas o padrão real pode ser um degrau. Sem teste separado e sem linha de base, um número de acurácia pode enganar.", imp: "Reavaliei uma análise de churn com teste separado, validação cruzada e linhas de base: a regressão logística chega a 82,7% de acurácia, enquanto modelos de árvores chegam a cerca de 100% nesta base sintética e revelam efeitos em degrau, como o churn saltando a partir de 5 chamadas ao suporte. Inclui consultas SQL e testes.", stack: "Python · scikit-learn · statsmodels · SQL (PostgreSQL) · Pandas", link: "https://github.com/rafacasella/FPA/tree/main/Churn" },
+            { title: "Churn de Clientes: o que a Regressão Logística Não Enxerga", prob: "Um modelo linear descreve os fatores de churn como efeitos suaves, mas o padrão real pode ser diferente. Sem teste separado e sem linha de base, somente o número de acurácia pode enganar.", imp: "Identifiquei o ponto crítico de evasão de clientes (churn saltando a partir de 5 chamadas ao suporte), gerando um alerta acionável para retenção. Reestruturei a modelagem com validação cruzada e conjunto de teste isolado: a regressão logística atingiu 82,7% de acurácia, enquanto modelos baseados em árvores alcançaram ~100% na base sintética ao capturar padrões não lineares. Inclui consultas SQL e testes automatizados", stack: "Python · scikit-learn · statsmodels · SQL (PostgreSQL) · Pandas", link: "https://github.com/rafacasella/FPA/tree/main/Churn" },
             // Projeto 6
-            { title: "Regressão de Score de Crédito: o que um R² de 79,5% Esconde", prob: "Uma regressão pode apresentar um R² respeitável enquanto a base é quase toda de linhas repetidas e o alvo é uma consulta a uma única coluna.", imp: "Auditei um modelo de score de crédito: 96% das linhas eram repetições (386 perfis distintos) e uma coluna determinava o score exatamente. Reavaliei por perfil contra linhas de base (R² linear de cerca de 0,75 a 0,77; modelos flexíveis perto de 1,00) e corrigi os problemas do pipeline. Inclui testes.", stack: "Python · scikit-learn · Pandas · NumPy", link: "https://github.com/rafacasella/FPA/tree/main/Credit%20Score" }
+            { title: "Regressão de Score de Crédito: o que um R² de 79,5% Esconde", prob: "Uma regressão pode apresentar um R² respeitável enquanto a base é quase toda de linhas repetidas e o alvo é uma consulta a uma única coluna.", imp: "vitei falsas métricas de performance ao auditar um modelo de score de crédito, identificando 96% de registros duplicados (apenas 386 perfis únicos) e vazamento direto de dados (data leakage) em uma das variáveis. Reestruturei o pipeline corrigindo a base e reavaliei os modelos por perfil único contra linhas de base (R² de ~0,75–0,77 em modelos lineares e ~1,00 em não lineares). Inclui testes automatizados.", stack: "Python · scikit-learn · Pandas · NumPy", link: "https://github.com/rafacasella/FPA/tree/main/Credit%20Score" }
         ],
         liveDemos: {
             tag: "DEMONSTRAÇÕES INTERATIVAS",
@@ -257,7 +257,7 @@ function renderApp() {
                                 </div>
                                 <p class="live-note">
                                     <a href="${t.src.split('?')[0]}" target="_blank" class="project-link">${currentLang === 'en' ? 'OPEN IN A NEW TAB' : 'ABRIR EM NOVA ABA'} <i class="fas fa-external-link-alt"></i></a>
-                                    &nbsp;·&nbsp; ${currentLang === 'en' ? 'Free-tier apps may take a few seconds to wake up.' : 'Aplicativos gratuitos podem levar alguns segundos para acordar.'}
+                                    &nbsp;·&nbsp; ${currentLang === 'en' ? 'Free-tier apps may take a few seconds to wake up.' : 'Aplicativos gratuitos podem levar alguns segundos para carregar.'}
                                 </p>
                             </div>
                         `).join('')}
