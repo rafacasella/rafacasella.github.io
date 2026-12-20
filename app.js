@@ -18,7 +18,13 @@ const portfolioData = {
             interests: ["Analyzing financial markets & investment portfolios", "Intersection of AI and economics", "Macroeconomic trends & global financial markets"],
             btn: "LET'S TALK",
             stackTitle: "TECH STACK",
-            stackDesc: "Core skills, frameworks, and libraries utilized in my daily development workflow:"
+            stackDesc: "Tools and methods I use in my daily work. Highlighted items are my core stack.",
+            skillGroups: [
+                { title: "Languages & Databases", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy" }, { t: "JavaScript" }] },
+                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Time series (LSTM)" }, { t: "Model validation" }] },
+                { title: "Finance & Planning", chips: [{ t: "FP&A", core: true }, { t: "Budget & forecast" }, { t: "NPV / IRR" }, { t: "Cash-flow modeling" }, { t: "KPIs" }] },
+                { title: "Visualization & Automation", chips: [{ t: "Power BI", core: true }, { t: "Streamlit" }, { t: "Plotly" }, { t: "ETL pipelines" }, { t: "REST APIs" }, { t: "Playwright" }] }
+            ]
         },
         projectsTitle: "Featured Projects",
         projects: [
@@ -75,7 +81,13 @@ const portfolioData = {
             interests: ["Análise de mercados financeiros e carteiras de investimento", "Interseção entre I.A. e dados econômicos", "Tendências macroeconômicas e mercados financeiros globais"],
             btn: "VAMOS CONVERSAR",
             stackTitle: "TECNOLOGIAS",
-            stackDesc: "Principais habilidades, frameworks e bibliotecas utilizadas no meu fluxo de desenvolvimento diário:"
+            stackDesc: "Ferramentas e métodos que uso no dia a dia. Os destacados são a minha base principal.",
+            skillGroups: [
+                { title: "Linguagens e Bancos de Dados", chips: [{ t: "Python", core: true }, { t: "SQL (PostgreSQL, MySQL)", core: true }, { t: "Pandas · NumPy" }, { t: "JavaScript" }] },
+                { title: "Machine Learning", chips: [{ t: "scikit-learn", core: true }, { t: "statsmodels" }, { t: "TensorFlow / Keras" }, { t: "Séries temporais (LSTM)" }, { t: "Validação de modelos" }] },
+                { title: "Finanças e Planejamento", chips: [{ t: "FP&A", core: true }, { t: "Orçamento e forecast" }, { t: "VPL / TIR" }, { t: "Modelagem de fluxo de caixa" }, { t: "KPIs" }] },
+                { title: "Visualização e Automação", chips: [{ t: "Power BI", core: true }, { t: "Streamlit" }, { t: "Plotly" }, { t: "Pipelines ETL" }, { t: "APIs REST" }, { t: "Playwright" }] }
+            ]
         },
         projectsTitle: "Projetos em Destaque",
         projects: [
@@ -121,20 +133,24 @@ const portfolioData = {
 // ==========================================
 // PASSO 2: ESTADO DA APLICAÇÃO (Gerenciador de Idioma)
 // ==========================================
-let currentLang = localStorage.getItem('pref-lang') || 'en';
+function lerIdiomaSalvo() {
+    try { return localStorage.getItem('pref-lang') || 'en'; } catch (erro) { return 'en'; }
+}
+let currentLang = lerIdiomaSalvo();
 
 // ==========================================
 // PASSO 3: O MOTOR DE RENDERIZAÇÃO (Injeção de HTML via DOM)
 // ==========================================
 function renderApp() {
     const d = portfolioData[currentLang];
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
     const app = document.getElementById('app');
     const activeTab = document.querySelector('input[name="project-tabs"]:checked')?.id || "tab-app1";
 
     app.innerHTML = `
         <input type="checkbox" id="menu-toggle" class="menu-checkbox">
-        <button id="lang-switcher" class="lang-btn">${currentLang === 'en' ? 'PT-BR' : 'EN'}</button>
-        <label for="menu-toggle" class="hamburger-button"><i class="fas fa-bars"></i></label>
+        <button id="lang-switcher" class="lang-btn" aria-label="${currentLang === 'en' ? 'Mudar para português' : 'Switch to English'}">${currentLang === 'en' ? 'PT-BR' : 'EN'}</button>
+        <label for="menu-toggle" class="hamburger-button" aria-label="Menu"><i class="fas fa-bars"></i></label>
         
         <nav class="sidebar">
             <div class="sidebar-logo">
@@ -143,10 +159,10 @@ function renderApp() {
             </div>
             <ul class="nav-links">
                 <li><a href="#home" class="active">${d.nav.home}</a></li>
-                <li><a href="#perfil">${d.nav.about}</a></li>
-                <li><a href="#portfolio">${d.nav.projects}</a></li>
-                <li><a href="#servicos">${d.nav.method}</a></li>
-                <li><a href="#contato">${d.nav.contact}</a></li>
+                <li><a href="#about">${d.nav.about}</a></li>
+                <li><a href="#projects">${d.nav.projects}</a></li>
+                <li><a href="#method">${d.nav.method}</a></li>
+                <li><a href="#contact">${d.nav.contact}</a></li>
             </ul>
         </nav>
         
@@ -157,17 +173,17 @@ function renderApp() {
                     <h1>${d.hero.title}</h1>
                     <p class="subtitle">${d.hero.subtitle}</p>
                     <span class="tagline" style="margin-top: 25px; margin-bottom: 25px; display: block;">${d.hero.tagline}</span>
-                    <a href="#perfil" class="btn-outline-white">${d.hero.btn}</a>
+                    <a href="#about" class="btn-outline-white">${d.hero.btn}</a>
                     <div class="social-icons-hero">
-                        <a href="mailto:rafacasella@gmail.com"><i class="fas fa-envelope"></i></a>
-                        <a href="https://github.com/rafacasella" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:rafacasella@gmail.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+                        <a href="https://github.com/rafacasella" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
             </section>
             
             <!-- 2. PROFILE & TECH STACK SECTION -->
-            <section id="perfil" class="profile-section light-bg">
+            <section id="about" class="profile-section bg-base">
                 <div class="columns-grid">
                     <div class="col">
                         <h2>${d.profile.title}</h2>
@@ -182,16 +198,19 @@ function renderApp() {
                         <p class="description" style="font-size: 14px; margin-bottom: 20px;">
                             ${d.profile.interests.map(function(i) { return '• ' + i + '<br>'; }).join('')}
                         </p>
-                        <a href="#contato" class="btn-dark-outline">${d.profile.btn}</a>
+                        <a href="#contact" class="btn-dark-outline">${d.profile.btn}</a>
                     </div>
                     <div class="col">
                         <h2>${d.profile.stackTitle}</h2>
                         <p class="description">${d.profile.stackDesc}</p>
-                        <div class="skill-bar-wrapper"><div class="skill-info"><span>PYTHON (Pandas, Matplotlib, Seaborn)</span><span class="badge">${currentLang === 'en' ? 'Skilled' : 'Pleno'}</span></div><div class="bar"><div class="progress" style="width: 95%;"></div></div></div>
-                        <div class="skill-bar-wrapper"><div class="skill-info"><span>SQL & DATABASES (PostgreSQL, MySQL)</span><span class="badge">${currentLang === 'en' ? 'Skilled' : 'Pleno'}</span></div><div class="bar"><div class="progress" style="width: 90%;"></div></div></div>
-                        <div class="skill-bar-wrapper"><div class="skill-info"><span>MACHINE LEARNING (Scikit-Learn, Statsmodels)</span><span class="badge">${currentLang === 'en' ? 'Competent' : 'Intermediário'}</span></div><div class="bar"><div class="progress" style="width: 85%;"></div></div></div>
-                        <div class="skill-bar-wrapper"><div class="skill-info"><span>DEEP LEARNING (TensorFlow, Keras)</span><span class="badge grey">${currentLang === 'en' ? 'Foundational' : 'Básico'}</span></div><div class="bar"><div class="progress" style="width: 65%;"></div></div></div>
-                        <div class="skill-bar-wrapper"><div class="skill-info"><span>AUTOMATION & VISUALIZATION (Streamlit, Playwright)</span><span class="badge">${currentLang === 'en' ? 'Competent' : 'Intermediário'}</span></div><div class="bar"><div class="progress" style="width: 88%;"></div></div></div>
+                        <div class="skill-groups">
+                            ${d.profile.skillGroups.map(g => `
+                                <div class="skill-group">
+                                    <h3>${g.title}</h3>
+                                    <div class="chips">${g.chips.map(c => `<span class="chip${c.core ? ' chip--core' : ''}">${c.t}</span>`).join('')}</div>
+                                </div>
+                            `).join('')}
+                        </div>
                         ${currentLang === 'en' ? 
  			  `<a href="cv_2026_en.pdf" target="_blank" class="btn-dark-filled">DOWNLOAD MY RESUME</a>` : 
  			  `<a href="cv_2026_pt.pdf" target="_blank" class="btn-dark-filled">BAIXAR MEU CURRÍCULO</a>`
@@ -202,7 +221,7 @@ function renderApp() {
             </section>
             
             <!-- 3. PORTFOLIO SECTION -->
-            <section id="portfolio" class="portfolio-section light-bg" style="border-top: 1px solid #eee;">
+            <section id="projects" class="portfolio-section bg-alt">
                 <h2>${d.projectsTitle}</h2>
                 <div class="projects-grid">
                     ${d.projects.filter(p => p.title).map(p => `
@@ -218,10 +237,10 @@ function renderApp() {
                     `).join('')}
                 </div>
                 
-                <div class="live-app-tabs-container" style="margin-top: 60px; text-align: left;">
-                    <span class="section-tag" style="color: #00e676; font-weight: bold; font-size: 11px; letter-spacing: 2px; display: block; margin-bottom: 10px;">${d.liveDemos.tag}</span>
-                    <h3 style="font-size: 20px; color: #111; margin-bottom: 10px;">${d.liveDemos.title}</h3>
-                    <p style="margin-bottom: 25px; color: #666; font-size: 14px;">${d.liveDemos.subtitle}</p>
+                <div class="live-app-tabs-container">
+                    <span class="section-tag live-tag">${d.liveDemos.tag}</span>
+                    <h3 class="live-title">${d.liveDemos.title}</h3>
+                    <p class="live-subtitle">${d.liveDemos.subtitle}</p>
                     
                     ${d.liveDemos.tabs.map(t => `<input type="radio" id="${t.id}" name="project-tabs" class="tab-switch">`).join('')}
                     
@@ -236,21 +255,21 @@ function renderApp() {
                                 <div class="iframe-responsive">
                                     <iframe src="${t.src}" loading="lazy" title="${t.label}" style="width:100%; border:none;" allow="fullscreen"></iframe>
                                 </div>
-                                <p style="margin-top: 12px; font-size: 13px; color: #666;">
-                                    <a href="${t.src.split('?')[0]}" target="_blank" class="project-link" style="font-size: 12px; letter-spacing: 1px;">${currentLang === 'en' ? 'OPEN IN A NEW TAB' : 'ABRIR EM NOVA ABA'} <i class="fas fa-external-link-alt"></i></a>
+                                <p class="live-note">
+                                    <a href="${t.src.split('?')[0]}" target="_blank" class="project-link">${currentLang === 'en' ? 'OPEN IN A NEW TAB' : 'ABRIR EM NOVA ABA'} <i class="fas fa-external-link-alt"></i></a>
                                     &nbsp;·&nbsp; ${currentLang === 'en' ? 'Free-tier apps may take a few seconds to wake up.' : 'Aplicativos gratuitos podem levar alguns segundos para acordar.'}
                                 </p>
                             </div>
                         `).join('')}
                     </div>
                 </div>
-                <span class="section-tag" style="display: block; margin-top: 50px;">
-                    <a href="https://github.com/rafacasella/FPA" target="_blank" class="project-link" style="font-size: 14px; letter-spacing: 1px;">${d.liveDemos.footerLink}</a>
+                <span class="section-tag footer-link-wrap">
+                    <a href="https://github.com/rafacasella/FPA" target="_blank" class="project-link">${d.liveDemos.footerLink}</a>
                 </span>
             </section>
             
             <!-- 4. METHODOLOGY SECTION -->
-            <section id="servicos" class="services-section dark-bg">
+            <section id="method" class="services-section dark-bg">
                 <span class="section-tag">${d.methodology.tag}</span>
                 <h2>${d.methodology.title}</h2>
                 <div class="services-grid">
@@ -265,20 +284,20 @@ function renderApp() {
             </section>
             
             <!-- 5. CONTACT SECTION & FOOTER -->
-            <section id="contato" class="contact-section dark-bg">
+            <section id="contact" class="contact-section dark-bg">
                 <h2>${d.contact.title}</h2>
                 <p class="section-intro">${d.contact.subtitle}</p>
                 <a href="mailto:rafacasella@gmail.com" class="btn-email-green">${d.contact.btn}</a>
                 
                 <div class="social-icons-hero" style="margin-top: 40px; margin-bottom: 50px;">
-                    <a href="https://wa.me/5517997635500" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://github.com/rafacasella" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/5517997635500" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://github.com/rafacasella" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/rafael-casella/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
                 
                 <footer class="simple-footer">
                     <p>&copy; 2026 Rafael Casella. ${currentLang === 'en' ? 'All rights reserved.' : 'Todos os direitos reservados.'}</p>
-                    <p class="design-by">Design by <a href="https://github.com" target="_blank">Rafael Casella</a></p>
+                    <p class="design-by">Design by <a href="https://github.com/rafacasella" target="_blank" rel="noopener">Rafael Casella</a></p>
                 </footer>
             </section>
         </main>
@@ -302,7 +321,7 @@ function setupEventListeners() {
         currentLang = currentLang === 'en' ? 'pt' : 'en';
         
         // Grava no armazenamento local do navegador
-        localStorage.setItem('pref-lang', currentLang);
+        try { localStorage.setItem('pref-lang', currentLang); } catch (erro) { /* navegação privada: segue sem salvar */ }
         
         // Atualiza a tela com o novo idioma
         renderApp();
